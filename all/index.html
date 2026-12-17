@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Science Quest: The Lost Knowledge of Planet Earth</title>
+<meta name="claude:search" content="A 2D platform adventure game that teaches Year 5 science. Players run, jump and explore nine worlds (classification, digestion, teeth, nutrition, habitats, states of matter, water cycle, sound, light), solve drag-and-drop puzzles and experiments, beat Professor Chaos, win Knowledge Crystals and take a final exam for a certificate.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sprites/crystal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-label="Game world. Use arrow keys to move, space to jump and E to interact."></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <canvas id="face" width="112" height="112" aria-hidden="true"></canvas>
+      <div>
+        <div class="hud-name"><b id="hudName"></b> <span id="hudLevel"></span></div>
+        <div class="bar energy" title="Energy"><i id="hudEnergy"></i><span>Energy</span></div>
+        <div class="bar xp" title="Experience points"><i id="hudXp"></i><span id="hudXpT"></span></div>
+      </div>
+    </div>
+    <div class="hud-mid">
+      <div id="objective" role="status"></div>
+      <ol id="phases"></ol>
+    </div>
+    <div class="hud-right">
+      <div id="hudCrystals" title="Knowledge Crystals"></div>
+      <div class="hud-btns">
+        <button id="btnBag" title="Backpack (I)"><svg viewBox="0 0 24 24"><path d="M8 7V5a4 4 0 0 1 8 0v2M5 10a4 4 0 0 1 4-3h6a4 4 0 0 1 4 3v10H5zM9 14h6v3H9z"/></svg><span>Bag</span></button>
+        <button id="btnSound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound</span></button>
+        <button id="btnPause" title="Pause (P or Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch" hidden>
+    <div><button data-k="left" aria-label="Move left">◀</button><button data-k="right" aria-label="Move right">▶</button></div>
+    <div><button data-k="use" aria-label="Interact">E</button><button data-k="jump" aria-label="Jump">▲</button></div>
+  </div>
+
+  <div id="dialog" hidden role="dialog" aria-live="polite">
+    <canvas class="portrait" width="240" height="240"></canvas>
+    <div class="bubble"><b class="who"></b><p></p><button class="btn small">Next</button></div>
+  </div>
+
+  <div id="panel" class="over" hidden></div>
+  <div id="screen" class="over" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
